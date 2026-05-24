@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Quiz</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #eb2699, #d1bfbd);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      width: 400px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff4f81;
+    }
+
+    .question {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4f81;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #e63e70;
+    }
+
+    .hidden {
+    display: none !important;
+}
+    #score {
+      font-size: 28px;
+      color: #ff4f81;
+      margin-top: 20px;
+    }
+    .popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 999;
+          }
+
+  .popup-box {
+  background: white;
+  padding: 30px;
+  width: 300px;
+  border-radius: 20px;
+  text-align: center;
+  animation: pop 0.3s ease;
+}
+
+  .popup-box p {
+  font-size: 22px;
+  color: #ff4f81;
+  margin-bottom: 20px;
+}
+
+    @keyframes pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.love-paper{
+  background: #fffef5;
+  width: 100%;
+  max-width: 500px;
+  padding: 40px;
+  border-radius: 15px;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+  text-align: left;
+
+  line-height: 45px;
+
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 42px,
+      #f3d76b 43px
+    );
+
+  position: relative;
+}
+
+.love-paper::before{
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 50px;
+
+  width: 3px;
+  height: 100%;
+
+  background: #ff9aa2;
+}
+
+.love-paper h1{
+  text-align: center;
+}
+
+.love-paper p{
+  margin-left: 30px;
+  font-size: 20px;
+  color: #444;
+}
+
+/* ---------------- มือถือ ---------------- */
+
+@media screen and (max-width: 768px){
+
+body{
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.container{
+  width: 100%;
+  max-width: 350px;
+  padding: 20px;
+}
+
+.question{
+  font-size: 18px;
+}
+
+.btn{
+  font-size: 16px;
+  padding: 10px;
+}
+
+.love-paper{
+
+  width: 100%;
+  max-width: 320px;
+
+  padding: 25px;
+
+  line-height: 38px;
+
+  border-radius: 12px;
+}
+
+.love-paper h1{
+  font-size: 24px;
+}
+
+.love-paper p{
+  font-size: 16px;
+  margin-left: 18px;
+}
+
+.love-paper::before{
+  left: 30px;
+}
+
+}
+
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- หน้าเปิด -->
+    <div id="start-screen">
+      <h1>Happy Aniversary <br>1 Month Na Kub ❤️</h1>
+      <p> มิ้วลองตอบคำถามของเกมดูสิ 😊</p>
+      <button class="btn" onclick="startQuiz()">เริ่มทำแบบทดสอบ</button>
+    </div>
+
+    <!-- หน้า Quiz -->
+    <div id="quiz-screen" class="hidden">
+      <div class="question" id="question"></div>
+      <div id="answers"></div>
+    </div>
+
+    <!-- หน้าคะแนน -->
+    <div id="result-screen" class="hidden">
+      <h1>เก่งมาก รอบเดี่ยวถูกหมด<br>ไม่ต้องเริ่มใหม่ 🎉</h1>
+      <p>คะแนนของคุณคือ</p>
+      <div id="score"></div>
+      <button class="btn" onclick="showLovePage()">กดรับรางวัลของคนเก่งจิ 💖</button>
+    </div>
+
+<!-- หน้าบอกรัก -->
+<div id="love-screen" class="hidden love-paper">
+
+  <h1>ถึงมิ้วคนที่เกมรักที่สุด ❤️</h1>
+
+  <p>
+    ขอบคุณนะที่เข้ามาในชีวิตเกม<br>
+    ขอบคุณที่ยอมให้โอกาศเกมได้ดูเเลมิ้วนะคับ
+    <br><br>
+
+    เกมมีความสุขมากจริง ๆ ที่มีมิ้วอยู่ตรงนี้<br>
+    ขอบคุณที่คอยอยู่ด้วยกันดูเเลกันอย่างดี<br>
+    คอยทำให้ยิ้ม ทำให้หัวเราะ<br>
+    และทำให้ทุกวันพิเศษขึ้น 💕<br>
+
+    สุขสันต์ครบรอบ 1 เดือนนะค้าบ<br>
+    ถึงมันจะเป็นแค่ช่วงเวลาสั้น ๆ<br>
+    แต่สำหรับเกมมันมีค่าเลยมากเลยนะ ✨<br><br><br>
+
+    เกมรักมิ้วนะ รักมาก ๆ รักทุกเวลา รักตลอดไป
+    ให้เกมดูเเลมิ้วต่อไปเรื่อย ๆ นะคับ<br>
+    สัญญาจะทำให้ดีที่สุดคับ❤️
+  </p>
+
+</div>
+
+
+
+  </div>
+      <div id="popup" class="popup hidden">
+      <div class="popup-box">
+      <p id="popup-text"></p>
+      <button class="btn" onclick="closePopup()">ถูกไปต่อ ผิดตอบใหม่นะงับ💕</button>
+    </div>
+  </div>
+
+
+
+  <script>
+    const quizData = [
+      {
+        question: "เขาเริ่มรักเธอตั้งเเต่ตอนไหนกันนะ?",
+        answers: [" ตอนเจอกันครั้งเเรก", " ตอนเราไปสวนด้วยกันสองคน", " ตอนเราไปดูหนังด้วยกัน", " ตอนไหนอะลืม"],
+        correct: 1
+      },
+      {
+        question: "เขาชอบอะไรในตัวเธอ?",
+        answers: ["ความน่ารัก", "ความเป็นกันเอง", "ความเอ๋อ บ้าบอ ตลก", "ทุกอย่าง"],
+        correct: 3
+      },
+      {
+        question: "เธอน่ารักเเค่ไหนสำหรับเขา?",
+        answers: ["1.มาก", "2.มากมาก", "3.ประเมินค่าไม่ได้", "4.ไม่น่ารักเลย"],
+        correct: 2
+      },
+      {
+        question: "เขารักเธอไหม?",
+        answers: ["รัก", "ไม่รักเลย", "ไม่เคยรัก", "ไม่รักตั้งนานเเล้ว"],
+        correct: 0
+      },
+      {
+        question: "สำหรับเขาเธอคืออะไร?",
+        answers: [
+          "เด็กน้อย",
+          "พี่สาวคนสวย",
+          "เเฟนที่เป็นทุกอย่าง",
+          "ปีศาจหมู"
+        ],
+        correct: 2
+      },
+      {
+        question: "เขาดูเเลเธอได้ดีไหมคับ?",
+        answers: ["ดีที่สุด", "ไม่ดี", "อาจจะยัง", "สู้ตอนเป็นเพื่อนไม่ได้"],
+        correct: 0
+      },
+      {
+        question: "เขาชอบฟังเพลงอะไร?",
+        answers: ["อีกเเล้ว", "รองเท้าเก่า", "หากเธอรักใครคนหนึ่ง", "style"],
+        correct: 2
+      },
+      {
+        question: "เขาชอบกินอะไร?",
+        answers: ["หมาล่า", "ของทอด", "อาหารทะเล", "เธอ"],
+        correct: 3
+      },
+      {
+        question: "1 เดือนนี้มีความสุขไหมคับ?",
+        answers: ["ที่สุดเลย", "ก็มี", "หึไม่มี", "อืม"],
+        correct: 0
+      },
+      {
+        question: "เธอรักเขาไหม?",
+        answers: ["รักมากๆ", "รักที่สุด", "ยกให้เธอเป็นนัมเบอร์วัน", "ไม่รัก"],
+        correct: 2
+      },
+      
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function startQuiz() {
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const questionData = quizData[currentQuestion];
+
+      document.getElementById("question").innerText =
+        (currentQuestion + 1) + ". " + questionData.question;
+
+      const answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+
+      questionData.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.innerText = answer;
+        button.classList.add("btn");
+
+        button.onclick = () => {
+
+if(index === questionData.correct){
+
+  score++;
+
+  showPopup("ถูกต้องเเล้วค้าบบบบบ ❤️", true);
+
+} else {
+
+  showPopup("เกมไม่ชอบคำตอบนี้ตอบใหม่เลย😝", false);
+
+}
+
+};
+
+        answersDiv.appendChild(button);
+      });
+    }
+
+    function showResult() {
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      document.getElementById("score").innerText =
+        score + " / " + quizData.length;
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("start-screen").classList.remove("hidden");
+    }
+    let isCorrect = false;
+
+function showPopup(message, correct){
+
+  isCorrect = correct;
+
+  document.getElementById("popup-text").innerText = message;
+
+  document.getElementById("popup").classList.remove("hidden");
+}
+
+function showLovePage(){
+
+document.getElementById("result-screen").classList.add("hidden");
+
+document.getElementById("love-screen").classList.remove("hidden");
+
+}
+
+function closePopup(){
+
+document.getElementById("popup").classList.add("hidden");
+
+if(isCorrect){
+
+  currentQuestion++;
+
+  if(currentQuestion < quizData.length){
+
+    loadQuestion();
+
+  } else {
+
+    showResult();
+
+  }
+
+}
+
+}
+
+document.getElementById("popup").classList.add("hidden");
+
+if(isCorrect){
+
+  currentQuestion++;
+
+  if(currentQuestion < quizData.length){
+
+    loadQuestion();
+
+  } else {
+
+    showResult();
+
+  }
+
+}
+
+
+  </script>
+
+</body>
+</html>
